@@ -1,4 +1,4 @@
-=== KPOF Print Order for WooCommerce ===
+=== Print Order for WooCommerce ===
 Contributors: keramaros
 Tags: woocommerce, print, order, pdf, invoice
 Requires at least: 5.8

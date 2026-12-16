@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:          KPOF Print Order for WooCommerce
+ * Plugin Name:          Print Order for WooCommerce
  * Plugin URI:           https://keramaros.gr
  * Description:          Print WooCommerce orders (or save them as PDF from the browser) with shop & customer details, products, discounts, totals, shipping and payment method.
  * Version:              1.0.0
