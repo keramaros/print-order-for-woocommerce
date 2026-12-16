@@ -15,11 +15,15 @@
  * Domain Path:          /languages
  * WC requires at least: 7.0
  * WC tested up to:      10.4
+ * Update URI:           https://github.com/keramaros/print-order-for-woocommerce
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
+
+// Updates from GitHub releases (top level, so it works even if WooCommerce is inactive).
+(require __DIR__ . '/includes/github-updater.php')(__FILE__);
 
 define('KPOF_VERSION', '1.0.0');
 define('KPOF_FILE', __FILE__);
