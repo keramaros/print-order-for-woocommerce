@@ -124,21 +124,52 @@ class KPOF_Printer
 
         switch_to_locale($locale); // Core strings, dates (month names), get_locale().
 
-        // Reload plugin translations explicitly for the target locale.
-        $force = static function () use ($locale) {
-            return $locale;
-        };
-        add_filter('plugin_locale', $force, 999);
+        // Plugin translations are loaded from explicit file paths. (Since WP 6.7
+        // load_plugin_textdomain() only registers a path for just-in-time loading,
+        // which does not follow a locale chosen at runtime.)
+        self::reload_textdomain(
+            'kpof-print-order-for-woocommerce',
+            $locale,
+            array(
+                WP_LANG_DIR . '/plugins/kpof-print-order-for-woocommerce-' . $locale . '.mo',
+                KPOF_DIR . 'languages/kpof-print-order-for-woocommerce-' . $locale . '.mo',
+            )
+        );
 
-        if (function_exists('WC') && is_callable(array(WC(), 'load_plugin_textdomain'))) {
-            WC()->load_plugin_textdomain(); // Totals labels, order statuses, etc.
+        // WooCommerce: totals labels, order statuses, etc.
+        $wc_paths = array(
+            WP_LANG_DIR . '/woocommerce/woocommerce-' . $locale . '.mo',
+            WP_LANG_DIR . '/plugins/woocommerce-' . $locale . '.mo',
+        );
+        if (defined('WC_PLUGIN_FILE')) {
+            $wc_paths[] = dirname(WC_PLUGIN_FILE) . '/i18n/languages/woocommerce-' . $locale . '.mo';
         }
-        unload_textdomain('kpof-print-order-for-woocommerce');
-        load_plugin_textdomain('kpof-print-order-for-woocommerce', false, dirname(plugin_basename(KPOF_FILE)) . '/languages');
-
-        remove_filter('plugin_locale', $force, 999);
+        self::reload_textdomain('woocommerce', $locale, $wc_paths);
 
         KPOF_Settings::flush(); // Re-translate default labels.
+    }
+
+    /**
+     * Replace a text domain's translations with those of $locale.
+     * For en_US (or when no file exists) the domain stays unloaded, i.e. English.
+     *
+     * @param string $domain Text domain.
+     * @param string $locale Locale.
+     * @param string[] $paths Candidate .mo files; all existing ones are merged (first wins).
+     */
+    private static function reload_textdomain($domain, $locale, array $paths)
+    {
+        // Not "reloadable": stops just-in-time loading from bringing back the previous language.
+        unload_textdomain($domain);
+
+        if ('en_US' === $locale) {
+            return;
+        }
+        foreach ($paths as $path) {
+            if (is_readable($path)) {
+                load_textdomain($domain, $path, $locale);
+            }
+        }
     }
 
     /**

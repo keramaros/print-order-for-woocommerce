@@ -86,7 +86,8 @@ class KPOF_Settings
      */
     public static function languages()
     {
-        $locales = array_unique(array_merge(array('en_US'), get_available_languages()));
+        $locales = array_merge(array('en_US', get_locale(), get_user_locale()), get_available_languages());
+        $locales = array_unique(array_filter($locales));
         $out = array();
         foreach ($locales as $locale) {
             $out[$locale] = self::locale_name($locale);
