@@ -49,6 +49,7 @@ class KPOF_Settings
                 'auto_print' => 1,
                 'customer_access' => 1,
                 'language' => '',
+                'delete_data' => 0,
                 'customer_fields' => __('VAT number', 'kpof-print-order-for-woocommerce') . "|_billing_vat\n" . __('Tax office', 'kpof-print-order-for-woocommerce') . '|_billing_tax_office',
         );
     }
@@ -221,7 +222,7 @@ class KPOF_Settings
         }
         $out['footer_text'] = isset($input['footer_text']) ? wp_kses_post(wp_unslash($input['footer_text'])) : '';
 
-        foreach (array('col_image', 'col_sku', 'col_discount', 'col_tax', 'prices_incl_tax', 'customer_note', 'auto_print', 'customer_access') as $key) {
+        foreach (array('col_image', 'col_sku', 'col_discount', 'col_tax', 'prices_incl_tax', 'customer_note', 'auto_print', 'customer_access', 'delete_data') as $key) {
             $out[$key] = empty($input[$key]) ? 0 : 1;
         }
 
@@ -360,6 +361,17 @@ class KPOF_Settings
                     <tr>
                         <th scope="row"><?php esc_html_e('My Account', 'kpof-print-order-for-woocommerce'); ?></th>
                         <td><?php self::checkbox('customer_access', __('Allow customers to print their orders from My Account', 'kpof-print-order-for-woocommerce')); ?></td>
+                    </tr>
+                </table>
+
+                <h2 class="title"><?php esc_html_e('Uninstall', 'kpof-print-order-for-woocommerce'); ?></h2>
+                <table class="form-table" role="presentation">
+                    <tr>
+                        <th scope="row"><?php esc_html_e('Remove data', 'kpof-print-order-for-woocommerce'); ?></th>
+                        <td>
+                            <?php self::checkbox('delete_data', __('Delete all plugin data (settings and stored order item prices) when the plugin is deleted', 'kpof-print-order-for-woocommerce')); ?>
+                            <p class="description"><?php esc_html_e('By default all data is kept, so reinstalling the plugin restores your settings. This cannot be undone.', 'kpof-print-order-for-woocommerce'); ?></p>
+                        </td>
                     </tr>
                 </table>
 

@@ -213,3 +213,15 @@ msgstr "ΑΦΜ"
 msgid "You are not allowed to print this order."
 msgstr "Δεν έχετε δικαίωμα εκτύπωσης αυτής της παραγγελίας."
 
+
+msgid "Uninstall"
+msgstr "Απεγκατάσταση"
+
+msgid "Remove data"
+msgstr "Διαγραφή δεδομένων"
+
+msgid "Delete all plugin data (settings and stored order item prices) when the plugin is deleted"
+msgstr "Διαγραφή όλων των δεδομένων του πρόσθετου (ρυθμίσεις και αποθηκευμένες τιμές προϊόντων παραγγελιών) κατά τη διαγραφή του πρόσθετου"
+
+msgid "By default all data is kept, so reinstalling the plugin restores your settings. This cannot be undone."
+msgstr "Από προεπιλογή όλα τα δεδομένα διατηρούνται, ώστε με την επανεγκατάσταση του πρόσθετου να επανέρχονται οι ρυθμίσεις σας. Η διαγραφή δεν μπορεί να αναιρεθεί."

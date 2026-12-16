@@ -29,6 +29,12 @@ A lightweight alternative to full invoicing plugins, for printing received order
 1. Upload the plugin folder to `/wp-content/plugins/` and activate it.
 2. Configure it in WooCommerce > Print Order.
 
+== Frequently Asked Questions ==
+
+= Is my data removed when I delete the plugin? =
+
+No, by default all settings and stored order item prices are kept. Enable "Delete all plugin data" under WooCommerce > Print Order > Uninstall before deleting the plugin to remove everything.
+
 == Changelog ==
 
 = 1.0.0 =

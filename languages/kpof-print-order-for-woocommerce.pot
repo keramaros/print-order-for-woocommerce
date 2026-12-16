@@ -213,3 +213,15 @@ msgstr ""
 msgid "You are not allowed to print this order."
 msgstr ""
 
+
+msgid "Uninstall"
+msgstr ""
+
+msgid "Remove data"
+msgstr ""
+
+msgid "Delete all plugin data (settings and stored order item prices) when the plugin is deleted"
+msgstr ""
+
+msgid "By default all data is kept, so reinstalling the plugin restores your settings. This cannot be undone."
+msgstr ""
