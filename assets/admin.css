@@ -1,7 +1,22 @@
 /* KPOF Print Order – admin */
-.wc-action-button-kpof_print::after {
-    font-family: dashicons !important;
-    content: "\f193" !important; /* dashicons-printer */
+/* Orders list "Print" column */
+.wp-list-table .column-kpof_print {
+    width: 56px;
+    text-align: center;
+}
+
+.wp-list-table .kpof-print-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 0 6px;
+}
+
+.wp-list-table .kpof-print-button .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
 }
 
 .kpof-metabox-buttons {

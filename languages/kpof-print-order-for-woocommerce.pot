@@ -29,6 +29,9 @@ msgstr ""
 msgid "Customer note"
 msgstr ""
 
+msgid "Default language of the printout. Admins can switch language from the print view; customers always get this language."
+msgstr ""
+
 msgid "Discount"
 msgstr ""
 
@@ -48,6 +51,9 @@ msgid "KPOF Print Order for WooCommerce"
 msgstr ""
 
 msgid "KPOF Print Order requires WooCommerce to be installed and active."
+msgstr ""
+
+msgid "Language"
 msgstr ""
 
 msgid "Leave empty to use the WooCommerce store address."
@@ -104,6 +110,9 @@ msgid "Print"
 msgstr ""
 
 msgid "Print / Save as PDF"
+msgstr ""
+
+msgid "Print language"
 msgstr ""
 
 msgid "Print Order"
@@ -173,6 +182,11 @@ msgid "SKU"
 msgstr ""
 
 msgid "Status"
+msgstr ""
+
+#. translators: %s: language name
+#, php-format
+msgid "Store language (%s)"
 msgstr ""
 
 msgid "Tax office"

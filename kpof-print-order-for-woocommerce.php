@@ -36,11 +36,17 @@ add_action(
     }
 );
 
+// Load translations on init (WordPress 6.7+ warns when translations load earlier).
+add_action(
+    'init',
+    static function () {
+        load_plugin_textdomain('kpof-print-order-for-woocommerce', false, dirname(plugin_basename(__FILE__)) . '/languages');
+    }
+);
+
 add_action(
     'plugins_loaded',
     static function () {
-        load_plugin_textdomain('kpof-print-order-for-woocommerce', false, dirname(plugin_basename(__FILE__)) . '/languages');
-
         if (!class_exists('WooCommerce')) {
             add_action(
                 'admin_notices',

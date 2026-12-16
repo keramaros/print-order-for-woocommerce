@@ -15,8 +15,13 @@ class KPOF_Admin
     public static function init()
     {
         add_action('add_meta_boxes', array(__CLASS__, 'add_meta_box'), 30);
-        add_filter('woocommerce_admin_order_actions', array(__CLASS__, 'row_actions'), 20, 2);
         add_action('admin_enqueue_scripts', array(__CLASS__, 'enqueue'));
+
+        // "Print" column in the orders list (WooCommerce hides its own "Actions" column by default).
+        add_filter('manage_woocommerce_page_wc-orders_columns', array(__CLASS__, 'add_column'), 20); // HPOS.
+        add_action('manage_woocommerce_page_wc-orders_custom_column', array(__CLASS__, 'render_column'), 10, 2);
+        add_filter('manage_edit-shop_order_columns', array(__CLASS__, 'add_column'), 20); // Legacy.
+        add_action('manage_shop_order_posts_custom_column', array(__CLASS__, 'render_column'), 10, 2);
 
         // Bulk actions: legacy (posts) and HPOS order screens.
         foreach (array('edit-shop_order', 'woocommerce_page_wc-orders') as $screen) {
@@ -39,8 +44,8 @@ class KPOF_Admin
         if (!self::is_order_screen()) {
             return;
         }
-        wp_enqueue_style('kpof-admin', KPOF_URL . 'assets/admin.css', array(), KPOF_VERSION);
-        wp_enqueue_script('kpof-admin', KPOF_URL . 'assets/admin.js', array('jquery'), KPOF_VERSION, true);
+        wp_enqueue_style('kpof-admin', KPOF_URL . 'assets/admin.css', array(), (string)filemtime(KPOF_DIR . 'assets/admin.css'));
+        wp_enqueue_script('kpof-admin', KPOF_URL . 'assets/admin.js', array('jquery'), (string)filemtime(KPOF_DIR . 'assets/admin.js'), true);
         wp_localize_script(
                 'kpof-admin',
                 'kpofAdmin',
@@ -84,19 +89,47 @@ class KPOF_Admin
     }
 
     /**
-     * Add a print button to the "Actions" column of the orders list.
+     * Add the "Print" column after the order status (or at the end).
      *
-     * @param array $actions Actions.
-     * @param WC_Order $order Order.
+     * @param array $columns Columns.
+     * @return array
      */
-    public static function row_actions($actions, $order)
+    public static function add_column($columns)
     {
-        $actions['kpof_print'] = array(
-                'url' => KPOF_Printer::url($order->get_id()),
-                'name' => __('Print order', 'kpof-print-order-for-woocommerce'),
-                'action' => 'kpof_print',
+        $new = array();
+        foreach ($columns as $key => $label) {
+            $new[$key] = $label;
+            if ('order_status' === $key) {
+                $new['kpof_print'] = __('Print', 'kpof-print-order-for-woocommerce');
+            }
+        }
+        if (!isset($new['kpof_print'])) {
+            $new['kpof_print'] = __('Print', 'kpof-print-order-for-woocommerce');
+        }
+        return $new;
+    }
+
+    /**
+     * Render the "Print" column.
+     *
+     * @param string $column Column key.
+     * @param WC_Order|int $order_or_id Order (HPOS) or post ID (legacy).
+     */
+    public static function render_column($column, $order_or_id)
+    {
+        if ('kpof_print' !== $column) {
+            return;
+        }
+        $order_id = $order_or_id instanceof WC_Order ? $order_or_id->get_id() : absint($order_or_id);
+        if (!$order_id) {
+            return;
+        }
+        $label = __('Print order', 'kpof-print-order-for-woocommerce');
+        printf(
+                '<a class="button kpof-print-button" href="%1$s" target="_blank" rel="noopener" title="%2$s" aria-label="%2$s"><span class="dashicons dashicons-printer"></span></a>',
+                esc_url(KPOF_Printer::url($order_id)),
+                esc_attr($label)
         );
-        return $actions;
     }
 
     public static function bulk_actions($actions)

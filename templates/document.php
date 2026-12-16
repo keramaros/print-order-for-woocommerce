@@ -7,6 +7,8 @@
  * @var KPOF_Document[] $documents
  * @var bool $auto_print
  * @var string $title
+ * @var string $current_locale Locale of this printout.
+ * @var array $languages locale => name; empty when the user cannot switch language.
  *
  * @package KPOF
  */
@@ -33,6 +35,16 @@ if (!defined('ABSPATH')) {
 <body>
 
 <div class="kpof-toolbar">
+    <?php if (count($languages) > 1) : ?>
+        <label class="kpof-toolbar-lang">
+            <?php esc_html_e('Language', 'kpof-print-order-for-woocommerce'); ?>
+            <select onchange="var u = new URL(window.location.href); u.searchParams.set('lang', this.value); window.location.href = u.toString();">
+                <?php foreach ($languages as $locale => $label) : ?>
+                    <option value="<?php echo esc_attr($locale); ?>" <?php selected($current_locale, $locale); ?>><?php echo esc_html($label); ?></option>
+                <?php endforeach; ?>
+            </select>
+        </label>
+    <?php endif; ?>
     <span class="kpof-toolbar-hint"><?php esc_html_e('To save as PDF, choose "Save as PDF" as the printer in the print dialog.', 'kpof-print-order-for-woocommerce'); ?></span>
     <button type="button" onclick="window.print();"><?php esc_html_e('Print / Save as PDF', 'kpof-print-order-for-woocommerce'); ?></button>
 </div>

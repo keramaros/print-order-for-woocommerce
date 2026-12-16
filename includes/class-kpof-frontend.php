@@ -14,9 +14,8 @@ class KPOF_Frontend
 
     public static function init()
     {
-        if (!KPOF_Settings::get('customer_access')) {
-            return;
-        }
+        // The "customer_access" setting is checked inside KPOF_Printer::can_print() at runtime
+        // (reading settings here, on plugins_loaded, would load translations too early).
         add_filter('woocommerce_my_account_my_orders_actions', array(__CLASS__, 'orders_actions'), 20, 2);
         add_action('woocommerce_order_details_after_order_table', array(__CLASS__, 'view_order_buttons'));
     }
@@ -29,7 +28,7 @@ class KPOF_Frontend
      */
     public static function orders_actions($actions, $order)
     {
-        if (!KPOF_Printer::can_print($order)) {
+        if (!KPOF_Settings::get('customer_access') || !KPOF_Printer::can_print($order)) {
             return $actions;
         }
         $actions['kpof_print'] = array(
@@ -46,7 +45,7 @@ class KPOF_Frontend
      */
     public static function view_order_buttons($order)
     {
-        if (!is_account_page() || !is_user_logged_in() || !KPOF_Printer::can_print($order)) {
+        if (!KPOF_Settings::get('customer_access') || !is_account_page() || !is_user_logged_in() || !KPOF_Printer::can_print($order)) {
             return;
         }
         ?>

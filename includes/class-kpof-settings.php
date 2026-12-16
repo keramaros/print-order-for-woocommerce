@@ -48,6 +48,7 @@ class KPOF_Settings
                 'customer_note' => 0,
                 'auto_print' => 1,
                 'customer_access' => 1,
+                'language' => '',
                 'customer_fields' => __('VAT number', 'kpof-print-order-for-woocommerce') . "|_billing_vat\n" . __('Tax office', 'kpof-print-order-for-woocommerce') . '|_billing_tax_office',
         );
     }
@@ -68,6 +69,82 @@ class KPOF_Settings
             return self::$cache;
         }
         return isset(self::$cache[$key]) ? self::$cache[$key] : null;
+    }
+
+    /**
+     * Forget cached settings (e.g. after switching locale, so default labels are re-translated).
+     */
+    public static function flush()
+    {
+        self::$cache = null;
+    }
+
+    /**
+     * Installed languages that can be used for printing.
+     *
+     * @return array<string,string> locale => native name.
+     */
+    public static function languages()
+    {
+        $locales = array_unique(array_merge(array('en_US'), get_available_languages()));
+        $out = array();
+        foreach ($locales as $locale) {
+            $out[$locale] = self::locale_name($locale);
+        }
+        asort($out);
+        return $out;
+    }
+
+    /**
+     * Human readable language name, without any remote request.
+     *
+     * @param string $locale Locale, e.g. el.
+     */
+    public static function locale_name($locale)
+    {
+        if ('en_US' === $locale) {
+            return 'English (United States)';
+        }
+        $translations = get_site_transient('available_translations');
+        if (is_array($translations) && isset($translations[$locale]['native_name'])) {
+            return $translations[$locale]['native_name'];
+        }
+        $known = array(
+                'el' => 'Ελληνικά',
+                'en_GB' => 'English (UK)',
+                'de_DE' => 'Deutsch',
+                'fr_FR' => 'Français',
+                'it_IT' => 'Italiano',
+                'es_ES' => 'Español',
+                'bg_BG' => 'Български',
+                'ro_RO' => 'Română',
+                'nl_NL' => 'Nederlands',
+                'tr_TR' => 'Türkçe',
+                'sq' => 'Shqip',
+        );
+        if (isset($known[$locale])) {
+            return $known[$locale];
+        }
+        if (class_exists('Locale')) {
+            $name = \Locale::getDisplayName($locale, $locale);
+            if ($name && $name !== $locale) {
+                return function_exists('mb_convert_case') ? mb_convert_case($name, MB_CASE_TITLE, 'UTF-8') : $name;
+            }
+        }
+        return $locale;
+    }
+
+    /**
+     * Default print locale: the configured language, or the store (site) language.
+     * Call before any locale switch.
+     */
+    public static function default_locale()
+    {
+        $locale = (string)self::get('language');
+        if ('' !== $locale && isset(self::languages()[$locale])) {
+            return $locale;
+        }
+        return get_locale();
     }
 
     public static function add_menu()
@@ -97,7 +174,7 @@ class KPOF_Settings
             return;
         }
         wp_enqueue_media();
-        wp_enqueue_script('kpof-settings', KPOF_URL . 'assets/settings.js', array('jquery'), KPOF_VERSION, true);
+        wp_enqueue_script('kpof-settings', KPOF_URL . 'assets/settings.js', array('jquery'), (string)filemtime(KPOF_DIR . 'assets/settings.js'), true);
         wp_localize_script(
                 'kpof-settings',
                 'kpofSettings',
@@ -146,6 +223,9 @@ class KPOF_Settings
         foreach (array('col_image', 'col_sku', 'col_discount', 'col_tax', 'prices_incl_tax', 'customer_note', 'auto_print', 'customer_access') as $key) {
             $out[$key] = empty($input[$key]) ? 0 : 1;
         }
+
+        $language = isset($input['language']) ? sanitize_text_field(wp_unslash($input['language'])) : '';
+        $out['language'] = isset(self::languages()[$language]) ? $language : '';
 
         self::$cache = null;
         return $out;
@@ -255,6 +335,23 @@ class KPOF_Settings
 
                 <h2 class="title"><?php esc_html_e('Behaviour', 'kpof-print-order-for-woocommerce'); ?></h2>
                 <table class="form-table" role="presentation">
+                    <tr>
+                        <th scope="row"><label for="kpof-language"><?php esc_html_e('Print language', 'kpof-print-order-for-woocommerce'); ?></label></th>
+                        <td>
+                            <select id="kpof-language" name="<?php echo esc_attr($name); ?>[language]">
+                                <option value="">
+                                    <?php
+                                    /* translators: %s: language name */
+                                    echo esc_html(sprintf(__('Store language (%s)', 'kpof-print-order-for-woocommerce'), self::locale_name(get_locale())));
+                                    ?>
+                                </option>
+                                <?php foreach (self::languages() as $locale => $label) : ?>
+                                    <option value="<?php echo esc_attr($locale); ?>" <?php selected($s['language'], $locale); ?>><?php echo esc_html($label); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <p class="description"><?php esc_html_e('Default language of the printout. Admins can switch language from the print view; customers always get this language.', 'kpof-print-order-for-woocommerce'); ?></p>
+                        </td>
+                    </tr>
                     <tr>
                         <th scope="row"><?php esc_html_e('Auto print', 'kpof-print-order-for-woocommerce'); ?></th>
                         <td><?php self::checkbox('auto_print', __('Open the print dialog automatically in the print view', 'kpof-print-order-for-woocommerce')); ?></td>

@@ -14,6 +14,9 @@ class KPOF_Printer
 
     const ACTION = 'kpof_print';
 
+    /** @var string Locale used for the current print request. */
+    private static $locale = '';
+
     public static function init()
     {
         add_action('admin_post_' . self::ACTION, array(__CLASS__, 'handle'));
@@ -81,15 +84,61 @@ class KPOF_Printer
             wp_die(esc_html__('No orders selected.', 'kpof-print-order-for-woocommerce'), '', array('response' => 404));
         }
 
-        // Show the page in the current user's language.
-        if (function_exists('switch_to_user_locale') && is_user_logged_in()) {
-            switch_to_user_locale(get_current_user_id());
-        }
+        self::switch_language(self::requested_locale());
 
         nocache_headers();
         header('Content-Type: text/html; charset=' . get_bloginfo('charset'));
         echo self::render($orders); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in templates.
         exit;
+    }
+
+    /**
+     * Can the current user pick the print language? (shop managers / admins)
+     */
+    public static function can_choose_language()
+    {
+        return current_user_can('edit_shop_orders') || current_user_can('manage_woocommerce');
+    }
+
+    /**
+     * Locale for this print request: ?lang= (admins only) or the default print language.
+     */
+    private static function requested_locale()
+    {
+        $default = KPOF_Settings::default_locale();
+        if (!self::can_choose_language() || empty($_GET['lang'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce checked in handle().
+            return $default;
+        }
+        $lang = sanitize_text_field(wp_unslash($_GET['lang'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        return isset(KPOF_Settings::languages()[$lang]) ? $lang : $default;
+    }
+
+    /**
+     * Switch WordPress, WooCommerce and this plugin to the given locale.
+     *
+     * @param string $locale Locale.
+     */
+    private static function switch_language($locale)
+    {
+        self::$locale = $locale;
+
+        switch_to_locale($locale); // Core strings, dates (month names), get_locale().
+
+        // Reload plugin translations explicitly for the target locale.
+        $force = static function () use ($locale) {
+            return $locale;
+        };
+        add_filter('plugin_locale', $force, 999);
+
+        if (function_exists('WC') && is_callable(array(WC(), 'load_plugin_textdomain'))) {
+            WC()->load_plugin_textdomain(); // Totals labels, order statuses, etc.
+        }
+        unload_textdomain('kpof-print-order-for-woocommerce');
+        load_plugin_textdomain('kpof-print-order-for-woocommerce', false, dirname(plugin_basename(KPOF_FILE)) . '/languages');
+
+        remove_filter('plugin_locale', $force, 999);
+
+        KPOF_Settings::flush(); // Re-translate default labels.
     }
 
     /**
@@ -106,6 +155,8 @@ class KPOF_Printer
 
         $auto_print = (bool)KPOF_Settings::get('auto_print');
         $title = self::title($orders);
+        $current_locale = self::$locale ? self::$locale : get_locale();
+        $languages = self::can_choose_language() ? KPOF_Settings::languages() : array();
 
         ob_start();
         include self::template('document.php');

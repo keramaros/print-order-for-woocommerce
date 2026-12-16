@@ -69,9 +69,20 @@ p {
     text-align: right;
 }
 
-.kpof-toolbar-hint {
+.kpof-toolbar-hint,
+.kpof-toolbar-lang {
     color: #555;
     font-size: 12px;
+}
+
+.kpof-toolbar-lang {
+    float: left;
+    line-height: 34px;
+}
+
+.kpof-toolbar-lang select {
+    margin-left: 4px;
+    font-size: 13px;
 }
 
 .kpof-toolbar button {

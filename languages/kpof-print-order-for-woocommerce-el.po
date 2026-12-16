@@ -29,6 +29,9 @@ msgstr "Στοιχεία πελάτη"
 msgid "Customer note"
 msgstr "Σημείωση πελάτη"
 
+msgid "Default language of the printout. Admins can switch language from the print view; customers always get this language."
+msgstr "Προεπιλεγμένη γλώσσα της εκτύπωσης. Οι διαχειριστές μπορούν να αλλάξουν γλώσσα από την προβολή εκτύπωσης· οι πελάτες λαμβάνουν πάντα αυτή τη γλώσσα."
+
 msgid "Discount"
 msgstr "Έκπτωση"
 
@@ -49,6 +52,9 @@ msgstr "KPOF Print Order for WooCommerce"
 
 msgid "KPOF Print Order requires WooCommerce to be installed and active."
 msgstr "Το KPOF Print Order απαιτεί εγκατεστημένο και ενεργό το WooCommerce."
+
+msgid "Language"
+msgstr "Γλώσσα"
 
 msgid "Leave empty to use the WooCommerce store address."
 msgstr "Αφήστε κενό για να χρησιμοποιηθεί η διεύθυνση καταστήματος του WooCommerce."
@@ -105,6 +111,9 @@ msgstr "Εκτύπωση"
 
 msgid "Print / Save as PDF"
 msgstr "Εκτύπωση / Αποθήκευση ως PDF"
+
+msgid "Print language"
+msgstr "Γλώσσα εκτύπωσης"
 
 msgid "Print Order"
 msgstr "Εκτύπωση παραγγελίας"
@@ -174,6 +183,11 @@ msgstr "Κωδικός"
 
 msgid "Status"
 msgstr "Κατάσταση"
+
+#. translators: %s: language name
+#, php-format
+msgid "Store language (%s)"
+msgstr "Γλώσσα καταστήματος (%s)"
 
 msgid "Tax office"
 msgstr "ΔΟΥ"

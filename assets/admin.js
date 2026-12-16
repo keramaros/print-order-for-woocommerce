@@ -2,11 +2,9 @@
 (function ($) {
     'use strict';
 
-    // Open the row "print" action in a new tab.
-    $(document).on('click', 'a.wc-action-button-kpof_print', function (e) {
-        e.preventDefault();
-        e.stopPropagation(); // Do not open the order preview / row link.
-        window.open(this.href, '_blank');
+    // "Print" column button: do not let the click bubble to WooCommerce's clickable row.
+    $(document).on('click', 'a.kpof-print-button', function (e) {
+        e.stopPropagation();
     });
 
     // Bulk action: open the print view in a new tab instead of submitting the form.
