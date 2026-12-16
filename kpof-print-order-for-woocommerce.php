@@ -7,7 +7,7 @@
  * Requires at least:    5.8
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
- * Author:               Keramaros Antonios
+ * Author:               Keramaros Antonios, Claude (Anthropic)
  * Author URI:           https://keramaros.gr
  * License:              GPLv2 or later
  * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
