@@ -1,0 +1,165 @@
+<?php
+/**
+ * Print endpoint: permission checks and HTML print view output.
+ *
+ * @package KPOF
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+class KPOF_Printer
+{
+
+    const ACTION = 'kpof_print';
+
+    public static function init()
+    {
+        add_action('admin_post_' . self::ACTION, array(__CLASS__, 'handle'));
+
+        // Store the regular price of each item at checkout, so discounts stay accurate later.
+        add_action('woocommerce_checkout_create_order_line_item', array(__CLASS__, 'store_regular_price'), 10, 4);
+    }
+
+    /**
+     * Build a print URL.
+     *
+     * @param int[]|int $order_ids Order ID(s).
+     */
+    public static function url($order_ids)
+    {
+        $order_ids = array_filter(array_map('absint', (array)$order_ids));
+        return add_query_arg(
+            array(
+                'action' => self::ACTION,
+                'orders' => implode(',', $order_ids),
+                '_wpnonce' => wp_create_nonce(self::ACTION),
+            ),
+            admin_url('admin-post.php')
+        );
+    }
+
+    /**
+     * Can the current user print this order?
+     *
+     * @param WC_Order $order Order.
+     */
+    public static function can_print(WC_Order $order)
+    {
+        if (current_user_can('edit_shop_orders') || current_user_can('manage_woocommerce')) {
+            return true;
+        }
+        if (KPOF_Settings::get('customer_access') && is_user_logged_in()) {
+            return (int)$order->get_customer_id() === get_current_user_id();
+        }
+        return false;
+    }
+
+    public static function handle()
+    {
+        $nonce = isset($_GET['_wpnonce']) ? sanitize_text_field(wp_unslash($_GET['_wpnonce'])) : '';
+        if (!wp_verify_nonce($nonce, self::ACTION)) {
+            wp_die(esc_html__('The link has expired. Please go back and try again.', 'kpof-print-order-for-woocommerce'), '', array('response' => 403));
+        }
+
+        $ids = isset($_GET['orders']) ? array_filter(array_map('absint', explode(',', sanitize_text_field(wp_unslash($_GET['orders']))))) : array();
+
+        $orders = array();
+        foreach (array_unique($ids) as $id) {
+            $order = wc_get_order($id);
+            if (!$order || !is_a($order, 'WC_Order') || 'shop_order_refund' === $order->get_type()) {
+                continue;
+            }
+            if (!self::can_print($order)) {
+                wp_die(esc_html__('You are not allowed to print this order.', 'kpof-print-order-for-woocommerce'), '', array('response' => 403));
+            }
+            $orders[] = $order;
+        }
+
+        if (empty($orders)) {
+            wp_die(esc_html__('No orders selected.', 'kpof-print-order-for-woocommerce'), '', array('response' => 404));
+        }
+
+        // Show the page in the current user's language.
+        if (function_exists('switch_to_user_locale') && is_user_logged_in()) {
+            switch_to_user_locale(get_current_user_id());
+        }
+
+        nocache_headers();
+        header('Content-Type: text/html; charset=' . get_bloginfo('charset'));
+        echo self::render($orders); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in templates.
+        exit;
+    }
+
+    /**
+     * Render the full HTML document.
+     *
+     * @param WC_Order[] $orders Orders.
+     */
+    public static function render(array $orders)
+    {
+        $documents = array();
+        foreach ($orders as $order) {
+            $documents[] = new KPOF_Document($order);
+        }
+
+        $auto_print = (bool)KPOF_Settings::get('auto_print');
+        $title = self::title($orders);
+
+        ob_start();
+        include self::template('document.php');
+        return ob_get_clean();
+    }
+
+    /**
+     * Locate a template; themes can override in yourtheme/kpof-print-order/.
+     *
+     * @param string $name File name.
+     */
+    public static function template($name)
+    {
+        $theme_file = locate_template('kpof-print-order/' . $name);
+        return $theme_file ? $theme_file : KPOF_DIR . 'templates/' . $name;
+    }
+
+    /**
+     * Page title; browsers use it as the default file name for "Save as PDF".
+     *
+     * @param WC_Order[] $orders Orders.
+     */
+    private static function title(array $orders)
+    {
+        if (1 === count($orders)) {
+            /* translators: %s: order number */
+            return sprintf(__('Order #%s', 'kpof-print-order-for-woocommerce'), $orders[0]->get_order_number());
+        }
+        return __('Orders', 'kpof-print-order-for-woocommerce');
+    }
+
+    /**
+     * Save the item's regular unit price (incl. and excl. tax) at checkout.
+     *
+     * @param WC_Order_Item_Product $item Item.
+     * @param string $cart_item_key Cart key.
+     * @param array $values Cart item.
+     * @param WC_Order $order Order.
+     */
+    public static function store_regular_price($item, $cart_item_key, $values, $order)
+    {
+        $product = isset($values['data']) ? $values['data'] : null;
+        if (!$product instanceof WC_Product) {
+            return;
+        }
+        $regular = $product->get_regular_price();
+        if ('' === $regular || null === $regular) {
+            return;
+        }
+        $args = array(
+            'qty' => 1,
+            'price' => (float)$regular,
+        );
+        $item->add_meta_data('_kpof_regular_excl', wc_format_decimal(wc_get_price_excluding_tax($product, $args)), true);
+        $item->add_meta_data('_kpof_regular_incl', wc_format_decimal(wc_get_price_including_tax($product, $args)), true);
+    }
+}

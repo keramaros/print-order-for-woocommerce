@@ -1,0 +1,285 @@
+/* KPOF Print Order – document styles. */
+
+@page {
+    size: A4 portrait;
+    margin: 12mm 12mm 14mm 12mm;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #222;
+    font-size: 9.5pt;
+    line-height: 1.35;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    vertical-align: top;
+    text-align: left;
+}
+
+h1 {
+    font-size: 16pt;
+    margin: 0 0 6px;
+}
+
+h3 {
+    font-size: 9pt;
+    margin: 0 0 4px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: #555;
+}
+
+p {
+    margin: 0 0 8px;
+}
+
+/* ---------- Screen-only page look ---------- */
+
+@media screen {
+    body {
+        background: #e9e9e9;
+        padding: 20px 0;
+    }
+
+    .kpof-order {
+        background: #fff;
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto 20px;
+        padding: 12mm;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, .15);
+    }
+}
+
+.kpof-toolbar {
+    width: 210mm;
+    margin: 0 auto 12px;
+    text-align: right;
+}
+
+.kpof-toolbar-hint {
+    color: #555;
+    font-size: 12px;
+}
+
+.kpof-toolbar button {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 3px;
+    background: #2271b1;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ---------- Page breaks between orders ---------- */
+
+.kpof-page-break {
+    page-break-before: always;
+    break-before: page;
+}
+
+/* ---------- Header ---------- */
+
+.kpof-header {
+    margin-bottom: 14px;
+    border-bottom: 2px solid #222;
+}
+
+.kpof-header > tbody > tr > td,
+.kpof-header > tr > td {
+    padding-bottom: 10px;
+}
+
+.kpof-shop {
+    width: 55%;
+}
+
+.kpof-logo {
+    max-width: 200px;
+    max-height: 70px;
+    margin-bottom: 6px;
+}
+
+.kpof-shop-name {
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+.kpof-order-data {
+    width: 45%;
+    text-align: right;
+}
+
+.kpof-order-data table {
+    width: auto;
+    margin-left: auto;
+}
+
+.kpof-order-data th,
+.kpof-order-data td {
+    padding: 1px 0 1px 8px;
+    text-align: right;
+}
+
+.kpof-order-data th {
+    font-weight: normal;
+    color: #555;
+}
+
+/* ---------- Addresses ---------- */
+
+.kpof-addresses {
+    margin-bottom: 14px;
+}
+
+.kpof-addresses td {
+    width: 50%;
+    padding-right: 12px;
+}
+
+/* ---------- Items ---------- */
+
+.kpof-items {
+    margin-bottom: 12px;
+}
+
+.kpof-items th {
+    background: #222;
+    color: #fff;
+    font-size: 8pt;
+    padding: 5px;
+    white-space: nowrap;
+}
+
+.kpof-items td {
+    padding: 5px;
+    border-bottom: 1px solid #ddd;
+}
+
+.kpof-items .kpof-col-image {
+    width: 42px;
+}
+
+.kpof-items .kpof-col-image img {
+    width: 38px;
+    height: 38px;
+}
+
+.kpof-items .kpof-col-qty {
+    text-align: center;
+}
+
+.kpof-items .kpof-col-regular,
+.kpof-items .kpof-col-discount,
+.kpof-items .kpof-col-price,
+.kpof-items .kpof-col-tax,
+.kpof-items .kpof-col-total {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.kpof-items td.kpof-col-total {
+    font-weight: bold;
+}
+
+.kpof-item-name {
+    font-weight: bold;
+}
+
+.item-meta,
+.kpof-small,
+.wc-item-meta {
+    font-size: 7.5pt;
+    color: #555;
+}
+
+.wc-item-meta {
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wc-item-meta li,
+.wc-item-meta p {
+    display: inline;
+    margin: 0;
+}
+
+.kpof-refunded {
+    color: #a00;
+    font-size: 7.5pt;
+}
+
+/* ---------- Summary ---------- */
+
+.kpof-methods {
+    width: 50%;
+    padding-right: 12px;
+}
+
+.kpof-totals-cell {
+    width: 50%;
+}
+
+.kpof-totals th,
+.kpof-totals td {
+    padding: 4px 5px;
+    border-bottom: 1px solid #eee;
+}
+
+.kpof-totals td {
+    text-align: right;
+}
+
+.kpof-totals .kpof-total-order_total th,
+.kpof-totals .kpof-total-order_total td {
+    font-size: 11pt;
+    font-weight: bold;
+    border-top: 2px solid #222;
+    border-bottom: 0;
+}
+
+.kpof-totals small {
+    font-weight: normal;
+    font-size: 7.5pt;
+    color: #555;
+}
+
+/* ---------- Footer ---------- */
+
+.kpof-footer {
+    margin-top: 20px;
+    padding-top: 8px;
+    border-top: 1px solid #ccc;
+    font-size: 8pt;
+    color: #555;
+    text-align: center;
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+    .kpof-toolbar {
+        display: none;
+    }
+
+    .kpof-items th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

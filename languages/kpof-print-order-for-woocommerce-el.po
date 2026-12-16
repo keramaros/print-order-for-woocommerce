@@ -1,0 +1,201 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: KPOF Print Order for WooCommerce 1.0.0\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: kpof-print-order-for-woocommerce\n"
+
+msgid "Allow customers to print their orders from My Account"
+msgstr "Να επιτρέπεται στους πελάτες η εκτύπωση των παραγγελιών τους από τον λογαριασμό τους"
+
+msgid "Auto print"
+msgstr "Αυτόματη εκτύπωση"
+
+msgid "Behaviour"
+msgstr "Συμπεριφορά"
+
+msgid "Billing details"
+msgstr "Στοιχεία χρέωσης"
+
+msgid "Columns"
+msgstr "Στήλες"
+
+msgid "Customer details"
+msgstr "Στοιχεία πελάτη"
+
+msgid "Customer note"
+msgstr "Σημείωση πελάτη"
+
+msgid "Discount"
+msgstr "Έκπτωση"
+
+msgid "E.g. bank account / IBAN, return policy, thank-you message. Basic HTML allowed."
+msgstr "Π.χ. τραπεζικός λογαριασμός / IBAN, πολιτική επιστροφών, μήνυμα ευχαριστίας. Επιτρέπεται βασική HTML."
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Extra customer fields"
+msgstr "Επιπλέον πεδία πελάτη"
+
+msgid "Footer text"
+msgstr "Κείμενο υποσέλιδου"
+
+msgid "KPOF Print Order for WooCommerce"
+msgstr "KPOF Print Order for WooCommerce"
+
+msgid "KPOF Print Order requires WooCommerce to be installed and active."
+msgstr "Το KPOF Print Order απαιτεί εγκατεστημένο και ενεργό το WooCommerce."
+
+msgid "Leave empty to use the WooCommerce store address."
+msgstr "Αφήστε κενό για να χρησιμοποιηθεί η διεύθυνση καταστήματος του WooCommerce."
+
+msgid "Logo"
+msgstr "Λογότυπο"
+
+msgid "My Account"
+msgstr "Ο λογαριασμός μου"
+
+msgid "N/A"
+msgstr "—"
+
+msgid "No orders selected."
+msgstr "Δεν επιλέχθηκαν παραγγελίες."
+
+msgid "One per line, in the format Label|meta_key (e.g. VAT number|_billing_vat). Values are read from the order meta saved by your checkout plugin and printed only when not empty."
+msgstr "Ένα ανά γραμμή, στη μορφή Ετικέτα|meta_key (π.χ. ΑΦΜ|_billing_vat). Οι τιμές διαβάζονται από τα meta της παραγγελίας που αποθηκεύει το πρόσθετο ολοκλήρωσης αγοράς και εκτυπώνονται μόνο όταν δεν είναι κενές."
+
+msgid "Open the print dialog automatically in the print view"
+msgstr "Αυτόματο άνοιγμα του παραθύρου εκτύπωσης στην προβολή εκτύπωσης"
+
+#. translators: %s: order number
+#, php-format
+msgid "Order #%s"
+msgstr "Παραγγελία #%s"
+
+msgid "Order date"
+msgstr "Ημερομηνία παραγγελίας"
+
+msgid "Order number"
+msgstr "Αριθμός παραγγελίας"
+
+msgid "Orders"
+msgstr "Παραγγελίες"
+
+msgid "Payment method"
+msgstr "Τρόπος πληρωμής"
+
+msgid "Phone"
+msgstr "Τηλέφωνο"
+
+msgid "Please select at least one order."
+msgstr "Επιλέξτε τουλάχιστον μία παραγγελία."
+
+msgid "Price"
+msgstr "Τιμή"
+
+msgid "Prices"
+msgstr "Τιμές"
+
+msgid "Print"
+msgstr "Εκτύπωση"
+
+msgid "Print / Save as PDF"
+msgstr "Εκτύπωση / Αποθήκευση ως PDF"
+
+msgid "Print Order"
+msgstr "Εκτύπωση παραγγελίας"
+
+msgid "Print order"
+msgstr "Εκτύπωση παραγγελίας"
+
+msgid "Print Order Settings"
+msgstr "Ρυθμίσεις εκτύπωσης παραγγελίας"
+
+msgid "Print orders"
+msgstr "Εκτύπωση παραγγελιών"
+
+msgid "Print the note left by the customer at checkout"
+msgstr "Εκτύπωση της σημείωσης που άφησε ο πελάτης στην ολοκλήρωση αγοράς"
+
+msgid "Print WooCommerce orders (or save them as PDF from the browser) with shop & customer details, products, discounts, totals, shipping and payment method."
+msgstr "Εκτύπωση παραγγελιών WooCommerce (ή αποθήκευση ως PDF από τον browser) με στοιχεία καταστήματος & πελάτη, προϊόντα, εκπτώσεις, σύνολα, τρόπο αποστολής και πληρωμής."
+
+msgid "Product"
+msgstr "Προϊόν"
+
+msgid "Product image"
+msgstr "Εικόνα προϊόντος"
+
+msgid "Products table"
+msgstr "Πίνακας προϊόντων"
+
+msgid "Qty"
+msgstr "Ποσ."
+
+msgid "Regular price"
+msgstr "Κανονική τιμή"
+
+msgid "Regular price & discount"
+msgstr "Κανονική τιμή & έκπτωση"
+
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+msgid "Select logo"
+msgstr "Επιλογή λογοτύπου"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "Shipping address"
+msgstr "Διεύθυνση αποστολής"
+
+msgid "Shipping method"
+msgstr "Τρόπος αποστολής"
+
+msgid "Shop address"
+msgstr "Διεύθυνση καταστήματος"
+
+msgid "Shop details"
+msgstr "Στοιχεία καταστήματος"
+
+msgid "Shop name"
+msgstr "Όνομα καταστήματος"
+
+msgid "Show product prices including VAT"
+msgstr "Εμφάνιση τιμών προϊόντων με ΦΠΑ"
+
+msgid "SKU"
+msgstr "Κωδικός"
+
+msgid "Status"
+msgstr "Κατάσταση"
+
+msgid "Tax office"
+msgstr "ΔΟΥ"
+
+msgid "The link has expired. Please go back and try again."
+msgstr "Ο σύνδεσμος έληξε. Επιστρέψτε και δοκιμάστε ξανά."
+
+msgid "To save as PDF, choose \"Save as PDF\" as the printer in the print dialog."
+msgstr "Για αποθήκευση ως PDF, επιλέξτε «Αποθήκευση ως PDF» ως εκτυπωτή στο παράθυρο εκτύπωσης."
+
+msgid "Total"
+msgstr "Σύνολο"
+
+msgid "Use this image"
+msgstr "Χρήση εικόνας"
+
+msgid "VAT"
+msgstr "ΦΠΑ"
+
+msgid "VAT number"
+msgstr "ΑΦΜ"
+
+msgid "You are not allowed to print this order."
+msgstr "Δεν έχετε δικαίωμα εκτύπωσης αυτής της παραγγελίας."
+

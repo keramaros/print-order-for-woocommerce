@@ -1,0 +1,23 @@
+/* KPOF Print Order – admin */
+.wc-action-button-kpof_print::after {
+    font-family: dashicons !important;
+    content: "\f193" !important; /* dashicons-printer */
+}
+
+.kpof-metabox-buttons {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+}
+
+.kpof-metabox-buttons .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.kpof-metabox-buttons .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}

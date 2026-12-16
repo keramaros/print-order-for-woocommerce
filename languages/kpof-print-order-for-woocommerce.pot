@@ -1,0 +1,201 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: KPOF Print Order for WooCommerce 1.0.0\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: kpof-print-order-for-woocommerce\n"
+
+msgid "Allow customers to print their orders from My Account"
+msgstr ""
+
+msgid "Auto print"
+msgstr ""
+
+msgid "Behaviour"
+msgstr ""
+
+msgid "Billing details"
+msgstr ""
+
+msgid "Columns"
+msgstr ""
+
+msgid "Customer details"
+msgstr ""
+
+msgid "Customer note"
+msgstr ""
+
+msgid "Discount"
+msgstr ""
+
+msgid "E.g. bank account / IBAN, return policy, thank-you message. Basic HTML allowed."
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Extra customer fields"
+msgstr ""
+
+msgid "Footer text"
+msgstr ""
+
+msgid "KPOF Print Order for WooCommerce"
+msgstr ""
+
+msgid "KPOF Print Order requires WooCommerce to be installed and active."
+msgstr ""
+
+msgid "Leave empty to use the WooCommerce store address."
+msgstr ""
+
+msgid "Logo"
+msgstr ""
+
+msgid "My Account"
+msgstr ""
+
+msgid "N/A"
+msgstr ""
+
+msgid "No orders selected."
+msgstr ""
+
+msgid "One per line, in the format Label|meta_key (e.g. VAT number|_billing_vat). Values are read from the order meta saved by your checkout plugin and printed only when not empty."
+msgstr ""
+
+msgid "Open the print dialog automatically in the print view"
+msgstr ""
+
+#. translators: %s: order number
+#, php-format
+msgid "Order #%s"
+msgstr ""
+
+msgid "Order date"
+msgstr ""
+
+msgid "Order number"
+msgstr ""
+
+msgid "Orders"
+msgstr ""
+
+msgid "Payment method"
+msgstr ""
+
+msgid "Phone"
+msgstr ""
+
+msgid "Please select at least one order."
+msgstr ""
+
+msgid "Price"
+msgstr ""
+
+msgid "Prices"
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+msgid "Print / Save as PDF"
+msgstr ""
+
+msgid "Print Order"
+msgstr ""
+
+msgid "Print order"
+msgstr ""
+
+msgid "Print Order Settings"
+msgstr ""
+
+msgid "Print orders"
+msgstr ""
+
+msgid "Print the note left by the customer at checkout"
+msgstr ""
+
+msgid "Print WooCommerce orders (or save them as PDF from the browser) with shop & customer details, products, discounts, totals, shipping and payment method."
+msgstr ""
+
+msgid "Product"
+msgstr ""
+
+msgid "Product image"
+msgstr ""
+
+msgid "Products table"
+msgstr ""
+
+msgid "Qty"
+msgstr ""
+
+msgid "Regular price"
+msgstr ""
+
+msgid "Regular price & discount"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Select logo"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Shipping address"
+msgstr ""
+
+msgid "Shipping method"
+msgstr ""
+
+msgid "Shop address"
+msgstr ""
+
+msgid "Shop details"
+msgstr ""
+
+msgid "Shop name"
+msgstr ""
+
+msgid "Show product prices including VAT"
+msgstr ""
+
+msgid "SKU"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Tax office"
+msgstr ""
+
+msgid "The link has expired. Please go back and try again."
+msgstr ""
+
+msgid "To save as PDF, choose \"Save as PDF\" as the printer in the print dialog."
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Use this image"
+msgstr ""
+
+msgid "VAT"
+msgstr ""
+
+msgid "VAT number"
+msgstr ""
+
+msgid "You are not allowed to print this order."
+msgstr ""
+
